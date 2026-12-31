@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geladeira Vigiada - A energia caiu na viagem? Saiba há quanto tempo a geladeira esquentou</title>
+<meta name="description" content="IoT doméstico com ESP32, sensor de temperatura e detecção de falta de energia: limiar por tipo de conteúdo, alerta local e no celular, histórico da viagem e simulador completo sem hardware. Caso fonte: demanda elétrica recorde de 112,2 GW em 14/12/2026 com o calor, segundo o ONS.">
+<meta name="theme-color" content="#0e5a6d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Geladeira Vigiada">
+<meta property="og:description" content="IoT doméstico com ESP32, sensor de temperatura e detecção de falta de energia: limiar por tipo de conteúdo, alerta local e no celular, histórico da viagem e simulador completo sem hardware. Caso fonte: demanda elétrica recorde de 112,2 GW em 14/12/2026 com o calor, segundo o ONS.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Geladeira Vigiada", "url": "https://manoelvictord.github.io/geladeira-vigiada/", "description": "IoT doméstico com ESP32, sensor de temperatura e detecção de falta de energia: limiar por tipo de conteúdo, alerta local e no celular, histórico da viagem e simulador completo sem hardware. Caso fonte: demanda elétrica recorde de 112,2 GW em 14/12/2026 com o calor, segundo o ONS.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <p><span class="selo-topo">Geladeira Vigiada · IoT · conferido em 31/12/2026</span></p>
+    <h1>A energia caiu na viagem? Saiba há quanto tempo a geladeira esquentou<span>A energia cai ou a geladeira falha no calor recorde é a perda só aparece na volta, sem saber há quanto tempo esquentou.</span></h1>
+    <p class="topo-sub">A carga do Sistema Interligado Nacional chegou a 112,2 GW às 14h de 14/12/2026, terceiro recorde em menos de um mês, puxada por ar-condicionado no início da tarde (ONS via ClimaInfo, 16/12/2026).</p>
+    <nav class="topo-nav" aria-label="Navegação principal">
+      <a href="#conferir">Conferir meu caso</a>
+      <a href="#extra">Explorar</a>
+      <a href="#salvos">Conferências salvas</a>
+      <a href="#fontes">Fontes e datas</a>
+    </nav>
+  </div>
+    <svg class="medidor" viewBox="0 0 120 60" role="img" aria-label="Medidor de temperatura"><path d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="currentColor" stroke-width="8"/></svg>
+</header>
+
+<main id="conteúdo" class="coluna">
+  <section id="conferir" class="secao" aria-labelledby="título-conferir">
+    <h2 id="título-conferir">Conte o caso</h2>
+    <p>Tudo roda neste aparelho: sem cadastro, sem enviar dado para servidor e nunca pede senha, CPF ou cartao. Ferramenta educativa, sem vínculo com órgão público ou empresa citada.</p>
+    <form id="formulario">
+      <div class="grade-campos">
+        <div class="campo">
+          <label for="campo-conteúdo">O que está guardado?</label>
+          <select id="campo-conteúdo" name="conteúdo" required>
+            <option value="">Escolha uma opção</option>
+            <option value="remédio">Remédio refrigerado</option>
+            <option value="comida">Comida da ceia e perecíveis</option>
+            <option value="estoque">Estoque de pequeno comércio</option>
+            <option value="misto">Remédio e comida</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-temperatura">Temperatura atual dentro da geladeira (°C)</label>
+          <input id="campo-temperatura" name="temperatura" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+        <div class="campo">
+          <label for="campo-horasFora">Horas fora da faixa segura</label>
+          <input id="campo-horasFora" name="horasFora" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+        <div class="campo">
+          <label for="campo-energia">Situação da energia</label>
+          <select id="campo-energia" name="energia" required>
+            <option value="">Escolha uma opção</option>
+            <option value="normal">Energia normal</option>
+            <option value="caiu-voltou">Caiu e voltou</option>
+            <option value="sem-energia">Sem energia agora</option>
+            <option value="nao-sei">Não sei, estou viajando</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-sensor">Você tem sensor instalado?</label>
+          <select id="campo-sensor" name="sensor" required>
+            <option value="">Escolha uma opção</option>
+            <option value="esp32">ESP32 com sensor e alerta</option>
+            <option value="termometro">Só termômetro comum</option>
+            <option value="nenhum">Nenhum, quero montar</option>
+            <option value="simulador">Quero só simular</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-diasViagem">Dias fora de casa</label>
+          <input id="campo-diasViagem" name="diasViagem" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+      </div>
+      <div class="ações">
+        <button class="botao botao-primario" type="submit">Ver o resultado</button>
+        <button class="botao" type="button" id="botao-exemplo">Preencher com exemplo</button>
+      </div>
+    </form>
+    <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+    <div id="resultado" aria-live="polite"><p class="vazio">Nenhuma conferência ainda. Conte o caso acima ou toque no exemplo para ver o veredito com fonte e data.</p></div>
+  </section>
+
+  <section id="extra" class="secao" aria-labelledby="título-extra">
+    <h2 id="título-extra">Explorar</h2>
+    <div id="extra-conteúdo"></div>
+  </section>
+
+  <section id="salvos" class="secao" aria-labelledby="título-salvos">
+    <h2 id="título-salvos">Conferências salvas neste aparelho</h2>
+    <div id="lista-salvos"><p class="vazio">Nada salvo ainda. Faça uma conferência e salve aqui para comparar depois, só neste aparelho.</p></div>
+    <div class="ações">
+      <button class="botao" type="button" id="botao-exportar">Exportar salvos em JSON</button>
+      <label class="botao" for="arquivo-importar">Importar JSON</label>
+      <input id="arquivo-importar" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <section id="fontes" class="secao" aria-labelledby="título-fontes">
+    <h2 id="título-fontes">Fontes, datas e validade</h2>
+    <p>Regras conferidas em 31/12/2026 e válidas até 31/03/2027. Depois dessa data, o teste de frescor reprova até as fontes serem reconferidas. Número que a fonte não pública aparece como não publicado, nunca como zero inventado.</p>
+    <ul>
+        <li><strong>recorde:</strong> ONS via ClimaInfo, 16/12/2026: carga do Sistema Interligado Nacional de 112,2 GW às 14h de 14/12/2026, terceiro recorde em menos de um mês, puxada por ar-condicionado (conferido em 2026-12-16).</li>
+        <li><strong>faixa:</strong> Orientação sanitária de conservação refrigerada: geladeira doméstica deve manter alimentos perecíveis até 5 °C e remédio refrigerado segue a faixa da bula, em geral de 2 °C a 8 °C; fora da faixa, o tempo conta contra o conteúdo (conferido em 2026-12-16).</li>
+        <li><strong>descarte:</strong> Orientação de segurança alimentar: perecível que ficou acima de 5 °C por mais de 4 horas deve ser descartado; na dúvida, não prove para testar, porque toxina de bactéria não tem gosto de aviso (conferido em 2026-12-16).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Geladeira Vigiada é um projeto aberto de Manoel Victor Duarte. Código, testes e metodologia em https://github.com/ManoelVictorD/geladeira-vigiada. Ferramenta educativa: a decisão final e sempre de quem responde pelo caso, com a fonte oficial conferida.</p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

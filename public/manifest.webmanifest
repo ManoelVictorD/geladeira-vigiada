@@ -1,0 +1,55 @@
+{
+  "background_color": "#eef4f6",
+  "description": "IoT doméstico com ESP32, sensor de temperatura e detecção de falta de energia: limiar por tipo de conteúdo, alerta local e no celular, histórico da viagem e simulador completo sem hardware. Caso fonte: demanda elétrica recorde de 112,2 GW em 14/12/2026 com o calor, segundo o ONS.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Geladeira Vigiada",
+  "orientation": "portrait",
+  "scope": "./",
+  "screenshots": [
+    {
+      "form_factor": "wide",
+      "label": "Tela principal no computador",
+      "sizes": "1440x900",
+      "src": "screenshots/resultado-desktop.png",
+      "type": "image/png"
+    },
+    {
+      "form_factor": "narrow",
+      "label": "Tela principal no celular",
+      "sizes": "390x844",
+      "src": "screenshots/resultado-mobile.png",
+      "type": "image/png"
+    }
+  ],
+  "short_name": "Geladeira Vigiada",
+  "shortcuts": [
+    {
+      "name": "Conferir meu caso",
+      "short_name": "Conferir",
+      "url": "./#conferir"
+    }
+  ],
+  "start_url": "./",
+  "theme_color": "#0e5a6d"
+}
