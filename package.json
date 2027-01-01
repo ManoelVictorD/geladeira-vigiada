@@ -2,7 +2,7 @@
   "description": "IoT doméstico com ESP32, sensor de temperatura e detecção de falta de energia: limiar por tipo de conteúdo, alerta local e no celular, histórico da viagem e simulador completo sem hardware. Caso fonte: demanda elétrica recorde de 112,2 GW em 14/12/2026 com o calor, segundo o ONS.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
