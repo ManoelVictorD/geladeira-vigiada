@@ -6,6 +6,7 @@
 // configuração local do aparelho, nunca versionados.
 
 #include <OneWire.h>
+#include <esp_task_wdt.h>
 #include <DallasTemperature.h>
 
 const int PINO_SENSOR = 4;
@@ -22,6 +23,9 @@ void setup() {
   Serial.begin(115200);
   sensor.begin();
   pinMode(PINO_REDE, INPUT);
+  // Watchdog de 90 s, acima do intervalo de 60 s da leitura.
+  esp_task_wdt_init(90, true);
+  esp_task_wdt_add(NULL);
 }
 
 void loop() {
@@ -42,5 +46,6 @@ void loop() {
   Serial.print(temperatura);
   Serial.print(" energia=");
   Serial.println(comEnergia ? "sim" : "nao");
+  esp_task_wdt_reset();  // alimenta so apos leitura e episodio tratados
   delay(INTERVALO_MS);
 }
